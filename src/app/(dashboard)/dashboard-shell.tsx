@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { UserButton } from "@clerk/nextjs";
 import {
   LayoutDashboard,
+  ChartNoAxesCombined,
   Lock,
   ShieldCheck,
   Plug,
@@ -27,6 +28,7 @@ const navItems = [
   { label: "Vault", href: "/vault", icon: Lock },
   { label: "Firewall", href: "/firewall", icon: ShieldCheck },
   { label: "MCP", href: "/mcp", icon: Plug },
+  { label: "Analytics", href: "/analytics", icon: ChartNoAxesCombined },
   { label: "Activity", href: "/activity", icon: Activity },
   { label: "Billing", href: "/billing", icon: Gift },
   { label: "Settings", href: "/settings", icon: Settings },
