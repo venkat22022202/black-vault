@@ -6,6 +6,7 @@ const isProtectedRoute = createRouteMatcher([
   "/billing(.*)",
   "/settings(.*)",
   "/activity(.*)",
+  "/analytics(.*)",
   "/workflows(.*)",
 ]);
 

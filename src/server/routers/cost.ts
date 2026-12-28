@@ -1,7 +1,8 @@
+import { usageQuery, usageRange, type UsageReport } from "@/server/services/usage-analytics";
 import { z } from "zod";
 import { router, protectedProcedure } from "@/server/trpc/trpc";
 import { db } from "@/server/db";
-import { proxyLogs, proxySessions } from "@/server/db/schema";
+import { proxyLogs } from "@/server/db/schema";
 import { eq, and, sql, gte } from "drizzle-orm";
 import { cached } from "@/server/services/redis";
 
@@ -13,6 +14,11 @@ function daysAgoDate(n: number): Date {
 }
 
 export const costRouter = router({
+  usage: protectedProcedure.input(usageRange).query(async ({ ctx, input }) => {
+    const { rows } = await db.execute<UsageReport>(usageQuery(ctx.dbUserId, input));
+    return rows[0];
+  }),
+
   getDailySummary: protectedProcedure.query(async ({ ctx }) => {
     return cached(`cost:daily:${ctx.dbUserId}`, 120, async () => {
       const todayStart = daysAgoDate(0);
